@@ -1,0 +1,299 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Professional Resume | AI Resume Builder</title>
+
+    <!-- Markdown and HTML security libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f5f3ff, #eff6ff);
+            min-height: 100vh;
+            padding: 35px 15px;
+            color: #243047;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        /* Top header */
+        .top-header {
+            background: linear-gradient(120deg, #4338ca, #2563eb, #7c3aed);
+            padding: 30px;
+            border-radius: 18px 18px 0 0;
+            color: white;
+        }
+
+        .top-header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .top-header p {
+            color: #e0e7ff;
+            font-size: 14px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.18);
+            padding: 6px 13px;
+            border-radius: 20px;
+            margin-top: 15px;
+            font-size: 12px;
+        }
+
+        /* Resume paper */
+        .resume-card {
+            background: white;
+            padding: 45px 55px;
+            border-radius: 0 0 18px 18px;
+            box-shadow: 0 15px 40px rgba(30, 41, 59, 0.10);
+            overflow-wrap: anywhere;
+        }
+
+        .resume-content {
+            line-height: 1.7;
+            font-size: 15px;
+            color: #334155;
+        }
+
+        /* Name */
+        .resume-content > p:first-of-type {
+            font-size: 27px;
+            font-weight: 800;
+            color: #312e81;
+            margin-bottom: 5px;
+        }
+
+        /* Contact details */
+        .resume-content > p:nth-of-type(2) {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        /* Section headings */
+        .resume-content h2 {
+            font-size: 17px;
+            color: #4338ca;
+            border-left: 4px solid #6366f1;
+            padding: 5px 0 5px 12px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            background: #f5f3ff;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .resume-content h3 {
+            font-size: 16px;
+            color: #1e40af;
+            margin-top: 12px;
+        }
+
+        .resume-content p {
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .resume-content ul,
+        .resume-content ol {
+            padding-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        .resume-content li {
+            padding-left: 4px;
+            margin-bottom: 6px;
+        }
+
+        .resume-content strong {
+            color: #1e293b;
+        }
+
+        .resume-content hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 18px 0;
+        }
+
+        .resume-content a {
+            color: #2563eb;
+            overflow-wrap: anywhere;
+        }
+
+        /* Buttons */
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            text-decoration: none;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .back-btn {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .print-btn {
+            background: linear-gradient(120deg, #4338ca, #2563eb);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        /* Mobile screen */
+        @media(max-width: 600px) {
+            body {
+                padding: 15px 8px;
+            }
+
+            .resume-card {
+                padding: 25px 18px;
+            }
+
+            .top-header {
+                padding: 22px;
+            }
+
+            .top-header h1 {
+                font-size: 23px;
+            }
+        }
+
+        /* Print resume */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .top-header,
+            .actions,
+            .footer {
+                display: none;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+
+            .resume-card {
+                box-shadow: none;
+                padding: 15px;
+                border-radius: 0;
+            }
+
+            .resume-content h2 {
+                break-after: avoid;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-header">
+        <h1>✨ Your AI Generated Resume</h1>
+        <p>Your professional journey, beautifully presented.</p>
+        <span class="tag">AI Powered Resume Builder</span>
+    </div>
+
+    <div class="resume-card">
+
+        <div class="resume-content" id="resumeContent"></div>
+
+        <div class="actions">
+            <a href="/" class="btn back-btn">← Back to Dashboard</a>
+
+            <button onclick="window.print()" class="btn print-btn">
+                🖨 Download / Print Resume
+            </button>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Created with ❤️ using AI Resume Builder
+    </div>
+
+</div>
+
+<script>
+    const resumeText = {{ resume | tojson }};
+
+    const resumeContent = document.getElementById("resumeContent");
+
+    // Convert Markdown into properly formatted HTML
+    const formattedHTML = marked.parse(resumeText);
+
+    // Secure the generated HTML before displaying it
+    resumeContent.innerHTML = DOMPurify.sanitize(formattedHTML);
+
+    // Convert bold uppercase section names into headings
+    const paragraphs = resumeContent.querySelectorAll("p");
+
+    paragraphs.forEach((paragraph, index) => {
+
+        if (index === 0) return;
+
+        const text = paragraph.textContent.trim();
+
+        if (
+            text.length > 2 &&
+            text.length < 55 &&
+            text === text.toUpperCase() &&
+            /[A-Z]/.test(text) &&
+            !text.includes("@")
+        ) {
+            const heading = document.createElement("h2");
+            heading.innerHTML = paragraph.innerHTML;
+            paragraph.replaceWith(heading);
+        }
+    });
+</script>
+
+</body>
+</html>
