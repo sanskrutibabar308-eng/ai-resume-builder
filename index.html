@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -534,6 +535,7 @@ button:disabled {
 
 let generatedResume = "";
 
+
 // Generate resume
 
 async function generateResume() {
@@ -617,7 +619,7 @@ async function generateResume() {
 }
 
 
-// Markdown formatter
+// Simple Markdown formatter
 
 function markdownToHTML(text) {
 
@@ -786,7 +788,7 @@ function selectTemplate(template) {
 }
 
 
-// PDF EXPORT FUNCTION
+// PDF EXPORT
 
 function downloadPDF(template) {
 
@@ -796,13 +798,10 @@ function downloadPDF(template) {
     }
 
     const paper = document.getElementById(
-        template === "creative"
-            ? "creativePaper"
-            : "professionalPaper"
+        template === "creative" ? "creativePaper" : "professionalPaper"
     );
 
     const status = document.getElementById("status");
-
     const printWindow = window.open("", "_blank");
 
     if (!printWindow) {
@@ -810,7 +809,7 @@ function downloadPDF(template) {
         return;
     }
 
-    status.textContent = "Preparing your print-ready resume...";
+    status.textContent = "Preparing your PDF...";
 
     const resumeHTML = paper.outerHTML;
     const styles = document.querySelector("style").innerHTML;
@@ -820,48 +819,65 @@ function downloadPDF(template) {
     <html>
     <head>
         <meta charset="UTF-8">
-        <title>Resume</title>
+        <title>My Resume</title>
 
         <style>
             ${styles}
 
-            body {
+            @page {
+                size: A4;
+                margin: 8mm;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            html, body {
                 background: white !important;
-                animation: none !important;
-                padding: 0 !important;
                 margin: 0 !important;
+                padding: 0 !important;
+                animation: none !important;
+            }
+
+            body {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .resume-paper, .creative-paper {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
             }
 
             .resume-paper {
-                width: 100% !important;
-                max-width: 100% !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                border: none !important;
-                box-shadow: none !important;
-                font-size: 11pt !important;
-                line-height: 1.5 !important;
+                padding: 8mm !important;
+                font-size: 10pt !important;
+                line-height: 1.3 !important;
             }
 
             .creative-paper {
-                width: 100% !important;
-                max-width: 100% !important;
-                margin: 0 !important;
-                box-shadow: none !important;
+                overflow: visible !important;
+                font-size: 9pt !important;
             }
 
             .creative-header {
-                padding: 25px 30px !important;
+                padding: 14px 22px !important;
             }
 
             .creative-header h1 {
-                font-size: 25pt !important;
+                font-size: 22pt !important;
+                margin-bottom: 5px !important;
             }
 
             .creative-columns {
                 display: table !important;
                 width: 100% !important;
                 table-layout: fixed !important;
+                border-collapse: collapse !important;
                 min-height: 0 !important;
             }
 
@@ -869,55 +885,59 @@ function downloadPDF(template) {
                 display: table-cell !important;
                 width: 34% !important;
                 vertical-align: top !important;
-                padding: 20px 15px !important;
+                padding: 12px 10px !important;
             }
 
             .creative-main {
                 display: table-cell !important;
                 width: 66% !important;
                 vertical-align: top !important;
-                padding: 20px !important;
+                padding: 12px 15px !important;
             }
 
             .creative-paper p,
             .creative-paper li {
-                font-size: 10.5pt !important;
-                line-height: 1.5 !important;
+                font-size: 9pt !important;
+                line-height: 1.3 !important;
+                margin-bottom: 4px !important;
+            }
+
+            .creative-paper ul,
+            .creative-paper ol {
+                margin-bottom: 6px !important;
+                padding-left: 15px !important;
             }
 
             .creative-paper h2 {
-                font-size: 12.5pt !important;
+                font-size: 10.5pt !important;
+                margin-top: 9px !important;
+                margin-bottom: 5px !important;
+                padding-bottom: 4px !important;
             }
 
             .creative-paper h3 {
-                font-size: 11.5pt !important;
+                font-size: 9.5pt !important;
+                margin-top: 6px !important;
+                margin-bottom: 3px !important;
             }
 
-            @page {
-                size: A4;
-                margin: 12mm;
+            h1, h2, h3 {
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+
+            section {
+                break-inside: auto;
+                page-break-inside: auto;
             }
 
             @media print {
-
                 body {
-                    -webkit-print-color-adjust: exact !important;
-                    print-color-adjust: exact !important;
+                    margin: 0 !important;
                 }
-
-                h1, h2, h3 {
-                    break-after: avoid;
-                    page-break-after: avoid;
-                }
-
-                section {
-                    break-inside: avoid;
-                    page-break-inside: avoid;
-                }
-
             }
-
         </style>
+
     </head>
 
     <body>
@@ -941,8 +961,7 @@ function downloadPDF(template) {
     printWindow.document.write(printDocument);
     printWindow.document.close();
 
-    status.textContent =
-        "Print window opened. Choose Save as PDF.";
+    status.textContent = "Your PDF is ready to print!";
 }
 
 
