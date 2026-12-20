@@ -373,27 +373,16 @@ button:disabled {
 
 @media(max-width:650px) {
     body { padding: 15px; }
-
     .form-grid { grid-template-columns: 1fr; }
-
     .full-width { grid-column: auto; }
-
     .header, .form-card, #result { padding: 23px; }
-
     .header h1 { font-size: 25px; }
-
     .template-options { grid-template-columns: 1fr; }
-
     .resume-paper { padding: 25px 18px; }
-
     .creative-columns { grid-template-columns: 1fr; }
-
     .creative-header { padding: 25px 20px; }
-
     .creative-sidebar, .creative-main { padding: 22px; }
-
     .result-actions { flex-direction: column; }
-
     .result-actions button { width: 100%; }
 }
 </style>
@@ -416,28 +405,103 @@ button:disabled {
         <div class="form-grid">
 
             <div class="field full-width">
-                <label>Your Full Name</label>
-                <input type="text" id="name" placeholder="Enter your full name">
+                <label>Full Name *</label>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="field">
+                <label>Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter phone number">
+            </div>
+
+            <div class="field">
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="Enter professional email">
+            </div>
+
+            <div class="field">
+                <label>City / Location</label>
+                <input type="text" id="location" placeholder="City, State">
+            </div>
+
+            <div class="field">
+                <label>LinkedIn Profile</label>
+                <input type="url" id="linkedin" placeholder="https://linkedin.com/in/...">
+            </div>
+
+            <div class="field">
+                <label>GitHub Profile</label>
+                <input type="url" id="github" placeholder="https://github.com/...">
+            </div>
+
+            <div class="field">
+                <label>Portfolio Website</label>
+                <input type="url" id="portfolio" placeholder="https://...">
+            </div>
+
+            <div class="field full-width">
+                <label>Career Objective</label>
+                <textarea id="objective" placeholder="Describe your career goal and the type of opportunity you are seeking."></textarea>
             </div>
 
             <div class="field full-width">
                 <label>Education</label>
-                <textarea id="education" placeholder="Enter your educational qualifications"></textarea>
+                <textarea id="education" placeholder="Degree, college/university, year, CGPA or percentage."></textarea>
             </div>
 
             <div class="field full-width">
                 <label>Technical Skills</label>
-                <textarea id="skills" placeholder="Python, Java, SQL, HTML, etc."></textarea>
+                <textarea id="technical_skills" placeholder="Python, Java, SQL, HTML, Excel, tools, software, etc."></textarea>
             </div>
 
             <div class="field full-width">
-                <label>Experience / Projects</label>
-                <textarea id="experience" placeholder="Describe your experience, internships or projects"></textarea>
+                <label>Other Skills</label>
+                <textarea id="skills" placeholder="Any additional skills relevant to the role."></textarea>
             </div>
 
             <div class="field full-width">
-                <label>Job Description</label>
-                <textarea id="job_description" placeholder="Paste the job description here"></textarea>
+                <label>Soft Skills</label>
+                <textarea id="soft_skills" placeholder="Communication, teamwork, problem-solving, leadership, etc."></textarea>
+            </div>
+
+            <div class="field full-width">
+                <label>Professional Experience</label>
+                <textarea id="professional_experience" placeholder="Company, job title, duration and responsibilities. Leave blank if you are a fresher."></textarea>
+            </div>
+
+            <div class="field full-width">
+                <label>Internships</label>
+                <textarea id="internships" placeholder="Organization, internship role, duration, tasks and learning."></textarea>
+            </div>
+
+            <div class="field full-width">
+                <label>Projects</label>
+                <textarea id="projects" placeholder="Project title, description, technologies used and your contribution."></textarea>
+            </div>
+
+            <div class="field full-width">
+                <label>Certificates</label>
+                <textarea id="certificates" placeholder="Certificate name, issuing organization and completion date (if known)."></textarea>
+            </div>
+
+            <div class="field full-width">
+                <label>Roles and Responsibilities</label>
+                <textarea id="roles_responsibilities" placeholder="College representative, team leader, event coordinator, volunteering or other roles."></textarea>
+            </div>
+
+            <div class="field full-width">
+                <label>Extra and Co-curricular Activities</label>
+                <textarea id="activities" placeholder="Competitions, events, sports, cultural activities, volunteering and achievements."></textarea>
+            </div>
+
+            <div class="field full-width">
+                <label>Languages Known</label>
+                <textarea id="languages" placeholder="Example: English – Intermediate; Marathi – Fluent; Hindi – Fluent."></textarea>
+            </div>
+
+            <div class="field full-width">
+                <label>Job Description (Optional)</label>
+                <textarea id="job_description" placeholder="Paste the job description here to tailor your resume."></textarea>
             </div>
 
         </div>
@@ -460,21 +524,17 @@ button:disabled {
             <button class="template-card active"
                 id="professionalChoice"
                 onclick="selectTemplate('professional')">
-
                 <span>📄</span>
                 <strong>Professional Resume</strong>
                 <small>ATS-friendly • Interview ready</small>
-
             </button>
 
             <button class="template-card"
                 id="creativeChoice"
                 onclick="selectTemplate('creative')">
-
                 <span>🎨</span>
                 <strong>Creative Resume</strong>
                 <small>Two-column • Stylish design</small>
-
             </button>
 
         </div>
@@ -535,7 +595,6 @@ button:disabled {
 
 let generatedResume = "";
 
-
 // Generate resume
 
 async function generateResume() {
@@ -546,14 +605,30 @@ async function generateResume() {
     const generateButton = document.getElementById("generateButton");
 
     const data = {
-        name: document.getElementById("name").value,
-        education: document.getElementById("education").value,
-        skills: document.getElementById("skills").value,
-        experience: document.getElementById("experience").value,
-        job_description: document.getElementById("job_description").value
+        name: document.getElementById("name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        linkedin: document.getElementById("linkedin").value.trim(),
+        github: document.getElementById("github").value.trim(),
+        portfolio: document.getElementById("portfolio").value.trim(),
+        objective: document.getElementById("objective").value.trim(),
+        education: document.getElementById("education").value.trim(),
+        skills: document.getElementById("skills").value.trim(),
+        technical_skills: document.getElementById("technical_skills").value.trim(),
+        soft_skills: document.getElementById("soft_skills").value.trim(),
+        experience: "",
+        professional_experience: document.getElementById("professional_experience").value.trim(),
+        internships: document.getElementById("internships").value.trim(),
+        projects: document.getElementById("projects").value.trim(),
+        certificates: document.getElementById("certificates").value.trim(),
+        roles_responsibilities: document.getElementById("roles_responsibilities").value.trim(),
+        activities: document.getElementById("activities").value.trim(),
+        languages: document.getElementById("languages").value.trim(),
+        job_description: document.getElementById("job_description").value.trim()
     };
 
-    if (!data.name.trim()) {
+    if (!data.name) {
         alert("Please enter your name.");
         return;
     }
@@ -619,7 +694,7 @@ async function generateResume() {
 }
 
 
-// Simple Markdown formatter
+// Markdown formatter
 
 function markdownToHTML(text) {
 
@@ -731,8 +806,9 @@ function createCreativeResume(html, name) {
             "technical skills",
             "soft skills",
             "languages",
+            "certificates",
             "certifications",
-            "interests"
+            "online profiles"
         ];
 
         if (leftKeywords.some(keyword => headingText.includes(keyword))) {
@@ -798,10 +874,13 @@ function downloadPDF(template) {
     }
 
     const paper = document.getElementById(
-        template === "creative" ? "creativePaper" : "professionalPaper"
+        template === "creative"
+            ? "creativePaper"
+            : "professionalPaper"
     );
 
     const status = document.getElementById("status");
+
     const printWindow = window.open("", "_blank");
 
     if (!printWindow) {
@@ -826,7 +905,7 @@ function downloadPDF(template) {
 
             @page {
                 size: A4;
-                margin: 8mm;
+                margin: 5mm;
             }
 
             * {
@@ -845,80 +924,128 @@ function downloadPDF(template) {
                 print-color-adjust: exact !important;
             }
 
-            .resume-paper, .creative-paper {
+            .resume-paper,
+            .creative-paper {
+                display: block !important;
                 width: 100% !important;
                 max-width: 100% !important;
                 margin: 0 !important;
+                padding: 6mm !important;
                 border: none !important;
                 box-shadow: none !important;
+                font-size: 8.5pt !important;
+                line-height: 1.25 !important;
             }
 
-            .resume-paper {
-                padding: 8mm !important;
+            .resume-paper h1 {
+                font-size: 17pt !important;
+                margin-bottom: 5px !important;
+                padding-bottom: 5px !important;
+            }
+
+            .resume-paper h2 {
                 font-size: 10pt !important;
-                line-height: 1.3 !important;
+                margin-top: 8px !important;
+                margin-bottom: 4px !important;
+                padding-bottom: 3px !important;
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+
+            .resume-paper h3 {
+                font-size: 9pt !important;
+                margin-top: 5px !important;
+                margin-bottom: 3px !important;
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+
+            .resume-paper p {
+                margin-bottom: 3px !important;
+            }
+
+            .resume-paper ul,
+            .resume-paper ol {
+                margin: 3px 0 5px !important;
+                padding-left: 16px !important;
+            }
+
+            .resume-paper li {
+                margin-bottom: 2px !important;
             }
 
             .creative-paper {
                 overflow: visible !important;
-                font-size: 9pt !important;
             }
 
             .creative-header {
-                padding: 14px 22px !important;
+                padding: 10px 16px !important;
+                break-after: avoid-page;
+                page-break-after: avoid;
             }
 
             .creative-header h1 {
-                font-size: 22pt !important;
-                margin-bottom: 5px !important;
+                font-size: 18pt !important;
+                margin-bottom: 4px !important;
+            }
+
+            .creative-header p {
+                font-size: 8pt !important;
             }
 
             .creative-columns {
                 display: table !important;
                 width: 100% !important;
+                min-height: 0 !important;
                 table-layout: fixed !important;
                 border-collapse: collapse !important;
-                min-height: 0 !important;
             }
 
             .creative-sidebar {
                 display: table-cell !important;
-                width: 34% !important;
+                width: 32% !important;
                 vertical-align: top !important;
-                padding: 12px 10px !important;
+                padding: 8px !important;
             }
 
             .creative-main {
                 display: table-cell !important;
-                width: 66% !important;
+                width: 68% !important;
                 vertical-align: top !important;
-                padding: 12px 15px !important;
+                padding: 8px 12px !important;
+            }
+
+            .creative-paper h2 {
+                font-size: 9pt !important;
+                margin-top: 7px !important;
+                margin-bottom: 4px !important;
+                padding-bottom: 3px !important;
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+
+            .creative-paper h3 {
+                font-size: 8.5pt !important;
+                margin-top: 5px !important;
+                margin-bottom: 3px !important;
             }
 
             .creative-paper p,
             .creative-paper li {
-                font-size: 9pt !important;
-                line-height: 1.3 !important;
-                margin-bottom: 4px !important;
+                font-size: 8pt !important;
+                line-height: 1.2 !important;
+                margin-bottom: 3px !important;
             }
 
             .creative-paper ul,
             .creative-paper ol {
-                margin-bottom: 6px !important;
-                padding-left: 15px !important;
-            }
-
-            .creative-paper h2 {
-                font-size: 10.5pt !important;
-                margin-top: 9px !important;
+                padding-left: 14px !important;
                 margin-bottom: 5px !important;
-                padding-bottom: 4px !important;
             }
 
-            .creative-paper h3 {
-                font-size: 9.5pt !important;
-                margin-top: 6px !important;
-                margin-bottom: 3px !important;
+            .creative-paper section {
+                break-inside: avoid;
+                page-break-inside: avoid;
             }
 
             h1, h2, h3 {
@@ -926,18 +1053,13 @@ function downloadPDF(template) {
                 page-break-after: avoid;
             }
 
-            section {
-                break-inside: auto;
-                page-break-inside: auto;
-            }
-
             @media print {
                 body {
                     margin: 0 !important;
                 }
             }
-        </style>
 
+        </style>
     </head>
 
     <body>
@@ -968,14 +1090,13 @@ function downloadPDF(template) {
 // Back to form
 
 function goBack() {
-
+    document.getElementById("result").style.display = "none";
     document.querySelector(".form-card").scrollIntoView({
-        behavior: "smooth"
+        behavior: "smooth",
+        block: "start"
     });
-
 }
 
 </script>
-
 </body>
 </html>
